@@ -108,6 +108,14 @@ export const featured = {
 
 export const projects = [
   {
+    title: "Wandpost",
+    description:
+      "AI post tool: turn a rough idea into a ready-to-publish LinkedIn post in your own voice. Built solo end-to-end: product, app, landing page and backend.",
+    link: "https://wandpost.com",
+    tags: ["AI", "SaaS", "Cloudflare Workers", "Full Stack"],
+    status: "live" as const,
+  },
+  {
     title: "Kamyab Intelligence Pvt. Ltd.",
     description:
       "Founding member of Kamyab Intelligence pvt. ltd. — an AI-powered NEET preparation platform. Built end-to-end product features, scaled to 10,000+ users, and contributed to product strategy and growth.",
