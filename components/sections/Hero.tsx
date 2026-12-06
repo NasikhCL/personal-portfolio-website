@@ -69,7 +69,7 @@ export default function Hero() {
           className="text-xs tracking-widest uppercase mb-6 font-mono"
           style={{ color: "var(--color-text-secondary)" }}
         >
-          {profile.location} · Open to relocation
+          {profile.location} · Open to remote &amp; relocation
         </motion.p>
 
         {/* Greeting */}
