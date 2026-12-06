@@ -7,55 +7,50 @@ import { profile } from "@/data/portfolio";
 const roles = [
   "Frontend Developer",
   "Software Engineer",
-  "Product Builder",
-  "Product Enthusiast",
+  "React Engineer",
   "TypeScript Engineer",
   "Next.js Developer",
+  "Product Builder",
+  "SaaS Builder",
   "AI Product Builder",
   "Indie SaaS Founder",
-  "React Engineer",
-  "SaaS Builder",
   "Performance Enthusiast",
+  "Product Enthusiast",
 ];
 
-function useTypewriter(words: string[], speed = 80, pause = 1800) {
-  const [display, setDisplay] = useState("");
+function useTypewriter(words: string[], typeSpeed = 70, deleteSpeed = 35, pause = 1600) {
+  const [text, setText] = useState("");
+  const [typing, setTyping] = useState(true);
   const [wordIndex, setWordIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    const current = words[wordIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!deleting) {
-          setDisplay(current.slice(0, charIndex + 1));
-          if (charIndex + 1 === current.length) {
-            setTimeout(() => setDeleting(true), pause);
-          } else {
-            setCharIndex((c) => c + 1);
-          }
-        } else {
-          setDisplay(current.slice(0, charIndex - 1));
-          if (charIndex - 1 === 0) {
-            setDeleting(false);
-            setWordIndex((w) => (w + 1) % words.length);
-            setCharIndex(0);
-          } else {
-            setCharIndex((c) => c - 1);
-          }
-        }
-      },
-      deleting ? speed / 2 : speed
-    );
-    return () => clearTimeout(timeout);
-  }, [charIndex, deleting, wordIndex, words, speed, pause]);
+    const word = words[wordIndex];
+    let delay = typing ? typeSpeed : deleteSpeed;
+    if (typing && text === word) delay = pause;
+    if (!typing && text === "") delay = 300;
 
-  return display;
+    const id = setTimeout(() => {
+      if (typing) {
+        if (text === word) {
+          setTyping(false);
+        } else {
+          setText(word.slice(0, text.length + 1));
+        }
+      } else if (text === "") {
+        setTyping(true);
+        setWordIndex((i) => (i + 1) % words.length);
+      } else {
+        setText(text.slice(0, -1));
+      }
+    }, delay);
+    return () => clearTimeout(id);
+  }, [text, typing, wordIndex, words, typeSpeed, deleteSpeed, pause]);
+
+  return { text, typing: typing && text !== words[wordIndex] };
 }
 
 export default function Hero() {
-  const role = useTypewriter(roles);
+  const { text: role, typing: isTyping } = useTypewriter(roles);
 
   return (
     <section
@@ -103,7 +98,7 @@ export default function Hero() {
         >
           {role}
           <span
-            className="inline-block w-0.5 h-6 ml-1 align-middle animate-pulse"
+            className={`inline-block w-0.5 h-6 ml-1 align-middle ${isTyping ? "" : "animate-pulse"}`}
             style={{ backgroundColor: "var(--color-text-muted)" }}
           />
         </motion.div>
