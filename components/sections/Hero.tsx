@@ -8,7 +8,6 @@ const roles = [
   "Frontend Developer",
   "Software Engineer",
   "React Engineer",
-  "TypeScript Engineer",
   "Next.js Developer",
   "Product Builder",
   "SaaS Builder",
