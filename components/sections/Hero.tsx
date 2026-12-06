@@ -6,6 +6,7 @@ import { profile } from "@/data/portfolio";
 
 const roles = [
   "Frontend Developer",
+  "Software Engineer",
   "React Engineer",
   "SaaS Builder",
   "Performance Enthusiast",
@@ -69,7 +70,7 @@ export default function Hero() {
           className="text-xs tracking-widest uppercase mb-6 font-mono"
           style={{ color: "var(--color-text-secondary)" }}
         >
-          {profile.location} · Open to remote &amp; relocation
+          {profile.location}{" · Open to remote & relocation"}
         </motion.p>
 
         {/* Greeting */}
