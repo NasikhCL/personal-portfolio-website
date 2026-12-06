@@ -7,6 +7,8 @@ import { profile } from "@/data/portfolio";
 const roles = [
   "Frontend Developer",
   "Software Engineer",
+  "Product Builder",
+  "Product Enthusiast",
   "React Engineer",
   "SaaS Builder",
   "Performance Enthusiast",
