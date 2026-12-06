@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 
 const roles = [
-  "Frontend Developer",
   "Software Engineer",
+  "Frontend Developer",
   "React Engineer",
   "Product Builder",
-  "SaaS Builder",
   "AI Product Builder",
+  "SaaS Builder",
   "Indie SaaS Founder",
   "Performance Enthusiast",
   "Product Enthusiast",
