@@ -134,7 +134,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} dark`}
+      className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} light`}
     >
       <head>
         <script
