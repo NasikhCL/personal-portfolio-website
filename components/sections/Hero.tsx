@@ -5,15 +5,15 @@ import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 
 const roles = [
-  "Software Engineer",
-  "Frontend Developer",
-  "React Engineer",
   "Product Builder",
   "AI Product Builder",
   "SaaS Builder",
+  "Software Engineer",
+  "Frontend Developer",
+  "React Engineer",
   "Indie SaaS Founder",
-  "Performance Enthusiast",
   "Product Enthusiast",
+  "Performance Enthusiast",
 ];
 
 function useTypewriter(words: string[], typeSpeed = 70, deleteSpeed = 35, pause = 1600) {
